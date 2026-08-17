@@ -106,20 +106,36 @@ and `model/` are all visible.
 Log into the BITS Virtual Lab (ML), then clone from GitHub:
 
 ```bash
-# git may not be present on a fresh lab image
+# 1. git may not be present on a fresh lab image
 sudo dnf install -y git
 
+# 2. clone
 git clone https://github.com/ankit-arora-369/online-shopper-intent-ml.git
 cd online-shopper-intent-ml
 
-pip install -r requirements.txt        # add --user if permissions complain
+# 3. dependencies (use --user if you hit a permissions error)
+pip install -r requirements.txt
+
+# 4. launch
 streamlit run app.py
 ```
 
-> **Fallback if `dnf install git` is blocked on the lab image.** Open your repo in the
-> lab browser → green **Code** button → **Download ZIP** → extract, then run the same
-> two commands. The extracted folder will be named `online-shopper-intent-ml-main`.
-> Only the screenshot is graded here, so either route is fine.
+### Known gotchas on the lab image
+
+| Symptom | Fix |
+|---|---|
+| `streamlit: command not found` after installing with `--user` | Run it as a module instead: `python3 -m streamlit run app.py` |
+| Terminal asks *"Enter your email"* on first launch | Just press **Enter** to skip — it is Streamlit's optional newsletter prompt, not an error |
+| `pip: command not found` | Use `pip3 install -r requirements.txt` |
+| `Permission denied` during install | `pip install --user -r requirements.txt` |
+| Port 8501 already in use | `streamlit run app.py --server.port 8502` |
+| Browser does not open automatically | Copy the **Local URL** printed in the terminal and paste it into the lab browser |
+| App loads but first paint is slow | Normal — the Random Forest artifact is ~9.5 MB. Wait ~10 s |
+
+> **Fallback if `dnf install git` is blocked.** Open the repo in the lab browser → green
+> **Code** button → **Download ZIP** → extract, then run steps 3 and 4. The folder will be
+> named `online-shopper-intent-ml-main`. Only the screenshot is graded, so either route
+> is fine.
 
 Streamlit prints a `http://localhost:8501` URL. Open it in the lab's browser.
 
