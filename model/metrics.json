@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-17T17:51:07+00:00",
+  "generated_at": "2026-08-17T19:55:52+00:00",
   "dataset": {
     "name": "Online Shoppers Purchasing Intention (UCI ID 468)",
     "rows_total": 12205,
@@ -33,7 +33,7 @@
         "class_weight": "balanced"
       },
       "cv_score": 0.9050809963583397,
-      "fit_seconds": 2.13
+      "fit_seconds": 2.02
     },
     "Decision Tree": {
       "slug": "decision_tree",
@@ -52,7 +52,7 @@
         "min_samples_leaf": 40
       },
       "cv_score": 0.9223488227240353,
-      "fit_seconds": 1.55
+      "fit_seconds": 1.35
     },
     "kNN": {
       "slug": "knn",
@@ -70,7 +70,7 @@
         "weights": "distance"
       },
       "cv_score": 0.8643332253603478,
-      "fit_seconds": 2.08
+      "fit_seconds": 1.18
     },
     "Naive Bayes": {
       "slug": "naive_bayes",
@@ -87,7 +87,7 @@
         "var_smoothing": 0.001
       },
       "cv_score": 0.7845390284360109,
-      "fit_seconds": 0.24
+      "fit_seconds": 0.23
     },
     "Random Forest (Ensemble)": {
       "slug": "random_forest",
@@ -106,7 +106,7 @@
         "min_samples_leaf": 4
       },
       "cv_score": 0.9303181712710102,
-      "fit_seconds": 32.2
+      "fit_seconds": 24.1
     }
   }
 }

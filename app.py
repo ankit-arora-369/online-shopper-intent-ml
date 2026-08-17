@@ -49,6 +49,17 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# Streamlit renamed the dataframe sizing argument: `use_container_width=True` was
+# superseded by `width="stretch"` in 1.49. The BITS Virtual Lab runs Python 3.9, where
+# pip resolves Streamlit to ~1.50, while Streamlit Cloud installs the newest release.
+# Pick whichever argument the running version actually understands.
+try:
+    _ST_VERSION = tuple(int(part) for part in st.__version__.split(".")[:2])
+except (AttributeError, ValueError):
+    _ST_VERSION = (1, 49)
+
+FULL_WIDTH = {"width": "stretch"} if _ST_VERSION >= (1, 49) else {"use_container_width": True}
+
 # Palette: deep indigo canvas, amber highlight.
 INK = "#1b1c3a"
 MIST = "#6b6f8d"
@@ -356,7 +367,7 @@ with tab_overview:
     )
 
     st.markdown("#### First rows")
-    st.dataframe(working.head(12), width="stretch", height=320)
+    st.dataframe(working.head(12), height=320, **FULL_WIDTH)
 
     if has_labels:
         st.markdown("#### Class balance")
@@ -394,7 +405,7 @@ with tab_predict:
     if has_labels:
         output["correct"] = (output[TARGET] == output["predicted_label"])
 
-    st.dataframe(output.head(200), width="stretch", height=420)
+    st.dataframe(output.head(200), height=420, **FULL_WIDTH)
     st.download_button(
         "⬇️ Download predictions as CSV",
         data=output.to_csv(index=False).encode("utf-8"),
@@ -475,7 +486,7 @@ with tab_metrics:
             recorded = pd.DataFrame(
                 {"Recorded (threshold 0.50)": spec["metrics"]}
             ).round(4)
-            st.dataframe(recorded, width="stretch")
+            st.dataframe(recorded, **FULL_WIDTH)
             if spec.get("best_params"):
                 st.markdown("#### Selected hyper-parameters")
                 st.json(spec["best_params"], expanded=True)
@@ -532,7 +543,7 @@ with tab_matrix:
             )
             st.dataframe(
                 pd.DataFrame(report).T.round(4),
-                width="stretch", height=260,
+                height=260, **FULL_WIDTH,
             )
             st.markdown("#### Plain-text form")
             st.code(
@@ -583,10 +594,10 @@ with tab_compare:
     try:
         st.dataframe(
             board.style.background_gradient(cmap="YlGnBu", axis=0).format("{:.4f}"),
-            width="stretch",
+            **FULL_WIDTH,
         )
     except (ImportError, AttributeError):
-        st.dataframe(board, width="stretch")
+        st.dataframe(board, **FULL_WIDTH)
 
     winner = board.index[0]
     st.success(
