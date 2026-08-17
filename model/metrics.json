@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-08-17T17:51:07+00:00",
+  "dataset": {
+    "name": "Online Shoppers Purchasing Intention (UCI ID 468)",
+    "rows_total": 12205,
+    "rows_train": 9764,
+    "rows_holdout": 2441,
+    "n_features": 17,
+    "target": "Revenue",
+    "positive_rate": 0.156329
+  },
+  "protocol": {
+    "holdout_fraction": 0.2,
+    "random_state": 2025,
+    "cv_folds": 5,
+    "tuning_objective": "roc_auc"
+  },
+  "champion": "Random Forest (Ensemble)",
+  "models": {
+    "Logistic Regression": {
+      "slug": "logistic_regression",
+      "artifact": "pipeline_logistic_regression.joblib",
+      "metrics": {
+        "Accuracy": 0.8553871364195003,
+        "AUC": 0.8942250724059105,
+        "Precision": 0.527306967984934,
+        "Recall": 0.7329842931937173,
+        "F1": 0.6133625410733844,
+        "MCC": 0.5381387986879381
+      },
+      "best_params": {
+        "C": 0.05,
+        "class_weight": "balanced"
+      },
+      "cv_score": 0.9050809963583397,
+      "fit_seconds": 2.13
+    },
+    "Decision Tree": {
+      "slug": "decision_tree",
+      "artifact": "pipeline_decision_tree.joblib",
+      "metrics": {
+        "Accuracy": 0.834903727980336,
+        "AUC": 0.9100685535854593,
+        "Precision": 0.48396946564885496,
+        "Recall": 0.8298429319371727,
+        "F1": 0.6113789778206364,
+        "MCC": 0.5458428464093864
+      },
+      "best_params": {
+        "class_weight": "balanced",
+        "max_depth": 5,
+        "min_samples_leaf": 40
+      },
+      "cv_score": 0.9223488227240353,
+      "fit_seconds": 1.55
+    },
+    "kNN": {
+      "slug": "knn",
+      "artifact": "pipeline_knn.joblib",
+      "metrics": {
+        "Accuracy": 0.8787382220401475,
+        "AUC": 0.8573126791076846,
+        "Precision": 0.8257575757575758,
+        "Recall": 0.28534031413612565,
+        "F1": 0.42412451361867703,
+        "MCC": 0.440433765192548
+      },
+      "best_params": {
+        "n_neighbors": 45,
+        "weights": "distance"
+      },
+      "cv_score": 0.8643332253603478,
+      "fit_seconds": 2.08
+    },
+    "Naive Bayes": {
+      "slug": "naive_bayes",
+      "artifact": "pipeline_naive_bayes.joblib",
+      "metrics": {
+        "Accuracy": 0.6505530520278574,
+        "AUC": 0.7744857845393357,
+        "Precision": 0.28133704735376047,
+        "Recall": 0.7931937172774869,
+        "F1": 0.4153529814941741,
+        "MCC": 0.30533430030863185
+      },
+      "best_params": {
+        "var_smoothing": 0.001
+      },
+      "cv_score": 0.7845390284360109,
+      "fit_seconds": 0.24
+    },
+    "Random Forest (Ensemble)": {
+      "slug": "random_forest",
+      "artifact": "pipeline_random_forest.joblib",
+      "metrics": {
+        "Accuracy": 0.8795575583777141,
+        "AUC": 0.9153124197432292,
+        "Precision": 0.594017094017094,
+        "Recall": 0.7277486910994765,
+        "F1": 0.6541176470588236,
+        "MCC": 0.5865013877325344
+      },
+      "best_params": {
+        "class_weight": "balanced_subsample",
+        "max_depth": 18,
+        "min_samples_leaf": 4
+      },
+      "cv_score": 0.9303181712710102,
+      "fit_seconds": 32.2
+    }
+  }
+}
