@@ -121,7 +121,7 @@ perceptron and LSTM recurrent neural networks.* **Neural Computing and Applicati
 
 > **Repository:** https://github.com/ankit-arora-369/online-shopper-intent-ml
 
-> **Live Streamlit app:** `https://<paste-after-deploying>.streamlit.app`
+> **Live Streamlit app:** `https://online-shopper-intent-ml-zpm7mkydsrpcj3hnyhep5m.streamlit.app`
 
 *(Paste the Streamlit Community Cloud URL above once the app is deployed, then commit
 the change — both links must be live in the submitted PDF.)*
