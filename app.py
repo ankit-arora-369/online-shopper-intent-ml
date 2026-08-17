@@ -103,7 +103,27 @@ st.markdown(
           font-size: 0.86rem; color: {MIST};
       }}
 
+      /* Sidebar: force both the panel colour AND the text colour together.
+         Setting only the background leaves dark-mode viewers with near-white
+         text on a light panel, which is invisible until it is selected. */
       section[data-testid="stSidebar"] {{ background: #f4f5fa; }}
+      section[data-testid="stSidebar"] h1,
+      section[data-testid="stSidebar"] h2,
+      section[data-testid="stSidebar"] h3,
+      section[data-testid="stSidebar"] p,
+      section[data-testid="stSidebar"] label,
+      section[data-testid="stSidebar"] span,
+      section[data-testid="stSidebar"] small,
+      section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+      section[data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+      section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{
+          color: {INK} !important;
+      }}
+      /* File-uploader inner text ("Drag and drop", size limit hint) */
+      section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] * {{
+          color: {INK} !important;
+      }}
+
       div[data-testid="stMetricValue"] {{ font-size: 1.4rem; }}
     </style>
     """,

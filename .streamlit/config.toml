@@ -1,0 +1,19 @@
+# Pin the app to a light theme.
+#
+# The custom CSS in app.py is built around a light canvas (white metric cards,
+# deep-indigo text). Without this, a visitor whose browser/OS is in dark mode gets
+# Streamlit's dark palette underneath that CSS - producing near-white text on the
+# light sidebar panel, which is unreadable until selected.
+#
+# Pinning the theme guarantees every viewer sees the same intended design.
+
+[theme]
+base = "light"
+primaryColor = "#e8a33d"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f5fa"
+textColor = "#1b1c3a"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
